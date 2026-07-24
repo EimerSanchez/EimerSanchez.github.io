@@ -20,11 +20,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenCv }) => {
         <div className="lg:col-span-8 space-y-6">
           <div className="inline-flex items-center gap-2 bg-[#10534e]/10 border border-[#10534e]/20 px-3 py-1 rounded-full text-xs font-mono-code font-semibold text-[#10534e]">
             <span className="w-2 h-2 rounded-full bg-[#10534e] animate-pulse"></span>
-            SENIOR QA ENGINEER
+            QA ENGINEER
           </div>
 
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#10534e] leading-[1.15] tracking-tight font-sans">
-            Optimizing Performance &amp; Automation Resilience
+            Performance &amp; Test Automation
           </h1>
 
           <p className="text-base sm:text-lg text-[#3f4947] max-w-2xl leading-relaxed font-sans">
@@ -89,36 +89,21 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenCv }) => {
             <div className="absolute -inset-1 bg-gradient-to-r from-[#10534e] to-[#2f6b66] rounded-2xl blur-xs opacity-30 group-hover:opacity-50 transition duration-300"></div>
 
             <div className="relative bg-white border border-[#bfc8c6] rounded-2xl p-4 shadow-md flex flex-col items-center text-center">
-              <div className="relative w-48 h-48 rounded-xl overflow-hidden mb-4 border border-[#bfc8c6]/50 shadow-inner bg-[#f2f4f2]">
+              <div className="w-48 h-48 rounded-xl overflow-hidden mb-4 border border-[#bfc8c6]/50 shadow-inner bg-[#f2f4f2]">
                 <img
                   src={personalInfo.avatarUrl}
                   alt={personalInfo.fullName}
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute bottom-2 right-2 bg-white/90 backdrop-blur-xs px-2 py-0.5 rounded-full border border-[#bfc8c6] flex items-center gap-1 shadow-xs">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-                  <span className="text-xs font-mono-code font-bold text-[#10534e]">QA Lead</span>
-                </div>
               </div>
 
               <h3 className="font-bold text-base text-[#191c1c]">
                 {personalInfo.fullName}
               </h3>
               <p className="text-sm text-[#555f70] font-mono-code mt-0.5">
-                Senior QA &amp; Performance
+                {personalInfo.role}
               </p>
-
-              <div className="w-full mt-4 pt-3 border-t border-[#bfc8c6]/40 grid grid-cols-2 gap-2 text-left">
-                <div className="bg-[#f2f4f2] p-2 rounded-md">
-                  <span className="block text-xs text-[#555f70] font-mono-code uppercase">Especialidad</span>
-                  <span className="font-bold text-sm text-[#10534e]">Carga &amp; K6</span>
-                </div>
-                <div className="bg-[#f2f4f2] p-2 rounded-md">
-                  <span className="block text-xs text-[#555f70] font-mono-code uppercase">Enfoque</span>
-                  <span className="font-bold text-sm text-[#10534e]">CI/CD &amp; APM</span>
-                </div>
-              </div>
             </div>
           </div>
         </div>

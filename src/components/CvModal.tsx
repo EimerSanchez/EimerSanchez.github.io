@@ -1,6 +1,12 @@
 import React from 'react';
-import { X, Download, Printer, MapPin, Mail, Phone, ExternalLink, CheckCircle, Terminal, Award } from 'lucide-react';
-import { personalInfo, experienceItems, competencyGroups } from '../data/portfolioData';
+import { X, Printer, MapPin, Mail, Phone, Terminal } from 'lucide-react';
+import {
+  personalInfo,
+  experienceItems,
+  competencyGroups,
+  educationItems,
+  languages,
+} from '../data/portfolioData';
 
 interface CvModalProps {
   isOpen: boolean;
@@ -14,6 +20,13 @@ export const CvModal: React.FC<CvModalProps> = ({ isOpen, onClose }) => {
     window.print();
   };
 
+  const primaryExperience = experienceItems.filter(
+    (item) => item.id !== 'sanamedic' && item.id !== 'elictel'
+  );
+  const additionalExperience = experienceItems.filter(
+    (item) => item.id === 'sanamedic' || item.id === 'elictel'
+  );
+
   return (
     <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-4 overflow-y-auto animate-in fade-in duration-200">
       <div className="bg-white border border-[#bfc8c6] rounded-2xl max-w-3xl w-full my-8 shadow-2xl relative overflow-hidden flex flex-col max-h-[90vh]">
@@ -22,7 +35,7 @@ export const CvModal: React.FC<CvModalProps> = ({ isOpen, onClose }) => {
           <div className="flex items-center gap-2">
             <Terminal className="w-5 h-5 text-[#10534e]" />
             <span className="font-mono-code text-sm font-bold text-[#10534e]">
-              Curriculum Vitae Executivo — {personalInfo.displayName}
+              Curriculum Vitae — {personalInfo.displayName}
             </span>
           </div>
 
@@ -51,7 +64,7 @@ export const CvModal: React.FC<CvModalProps> = ({ isOpen, onClose }) => {
               <h1 className="text-2xl sm:text-3xl font-extrabold text-[#10534e]">
                 {personalInfo.fullName}
               </h1>
-              <p className="text-sm font-mono-code text-[#555f70] font-semibold mt-1">
+              <p className="text-sm font-mono-code text-[#555f70] font-semibold mt-1 uppercase">
                 {personalInfo.role}
               </p>
             </div>
@@ -69,6 +82,14 @@ export const CvModal: React.FC<CvModalProps> = ({ isOpen, onClose }) => {
                 <Phone className="w-3.5 h-3.5 text-[#10534e]" />
                 {personalInfo.phone}
               </div>
+              <a
+                href={personalInfo.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 sm:justify-end text-[#10534e] hover:underline"
+              >
+                LinkedIn
+              </a>
             </div>
           </div>
 
@@ -112,20 +133,17 @@ export const CvModal: React.FC<CvModalProps> = ({ isOpen, onClose }) => {
             </h2>
 
             <div className="space-y-4">
-              {experienceItems.map((item) => (
+              {primaryExperience.map((item) => (
                 <div key={item.id} className="space-y-1.5">
-                  <div className="flex justify-between items-baseline">
-                    <span className="font-bold text-sm text-[#10534e]">
-                      {item.company} — <span className="font-medium text-[#191c1c]">{item.role}</span>
+                  <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-0.5">
+                    <span className="font-bold text-sm text-[#191c1c]">
+                      {item.role}
                     </span>
                     <span className="text-sm font-mono-code text-[#555f70]">
                       {item.period}
                     </span>
                   </div>
-
-                  <p className="text-sm text-[#3f4947] leading-relaxed">
-                    {item.summary}
-                  </p>
+                  <p className="text-sm font-medium text-[#10534e]">{item.company}</p>
 
                   <ul className="list-disc list-inside text-sm text-[#555f70] space-y-1 leading-relaxed">
                     {item.keyAchievements.map((ach, idx) => (
@@ -135,6 +153,49 @@ export const CvModal: React.FC<CvModalProps> = ({ isOpen, onClose }) => {
                 </div>
               ))}
             </div>
+
+            {additionalExperience.length > 0 && (
+              <div className="space-y-3 pt-2">
+                <h3 className="text-sm font-mono-code font-bold text-[#555f70] uppercase tracking-wide">
+                  Experiencia Adicional
+                </h3>
+                {additionalExperience.map((item) => (
+                  <div key={item.id} className="text-sm space-y-0.5">
+                    <p className="font-bold text-[#191c1c]">{item.role}</p>
+                    <p className="text-[#10534e]">{item.company}</p>
+                    <p className="font-mono-code text-[#555f70]">{item.period}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Education */}
+          <div className="space-y-3">
+            <h2 className="text-sm font-mono-code font-bold uppercase tracking-wide text-[#10534e] border-b border-[#10534e]/20 pb-1">
+              Educación
+            </h2>
+            {educationItems.map((edu) => (
+              <div key={edu.title} className="text-sm space-y-0.5">
+                <p className="font-bold text-[#191c1c]">{edu.title}</p>
+                <p className="text-[#10534e]">{edu.institution}</p>
+                <p className="font-mono-code text-[#555f70]">{edu.date}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* Languages */}
+          <div className="space-y-2">
+            <h2 className="text-sm font-mono-code font-bold uppercase tracking-wide text-[#10534e] border-b border-[#10534e]/20 pb-1">
+              Idiomas
+            </h2>
+            <ul className="space-y-1">
+              {languages.map((lang) => (
+                <li key={lang.name} className="text-sm text-[#3f4947]">
+                  <span className="font-bold text-[#191c1c]">{lang.name}:</span> {lang.level}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

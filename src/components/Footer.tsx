@@ -45,7 +45,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
 
           {/* Copyright */}
           <p className="font-mono-code text-sm text-[#555f70]">
-            © {new Date().getFullYear()} {personalInfo.fullName}. Senior QA Engineer.
+            © {new Date().getFullYear()} {personalInfo.fullName}. QA Engineer · Performance &amp; Test Automation.
           </p>
         </div>
       </footer>

@@ -5,6 +5,8 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    // Root site: https://eimersanchez.github.io
+    base: '/',
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
